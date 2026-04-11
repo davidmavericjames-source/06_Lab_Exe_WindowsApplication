@@ -95,22 +95,59 @@ namespace _06_Lab_Exe
                 {
                     gen = "Not specified";
                 }
-              
-                string dAy = cmbBox1.Text;
-                string moNth = cmbBox2.Text;
-                string yeAr = cmbBox3.Text;
+                string Bday = cmbBox1.Text + "/" + cmbBox2.Text + "/" + cmbBox3.Text;
+
                 string selectedProgram = cmbBox4.Text;
 
-                MessageBox.Show(
-                    "Student name: " + frstName + " " + midName + " " + lstName +
-                    "\nGender: " + gen +
-                    "\nDate of birth: " + dAy + "/" + moNth + "/" + yeAr + "\n"+"Program:"+selectedProgram,
-                    "Student Information",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
+                ViewStudent(frstName, midName, lstName, gen, Bday, selectedProgram);
+                ViewStudent(frstName, midName, lstName, selectedProgram);
+                ViewStudent(frstName, lstName);
+
+            }
+
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            openFileDialog1.Filter = "Image Files|*.j[g;*.jpeg;*.png;*.bmp";
+            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                pictureBox1.Image = Image.FromFile(openFileDialog1.FileName);
             }
         }
+
+        public void ViewStudent(string frstName, string midName, string lstName, string gen,  string Bday, string selectedProgram)
+        {
+            MessageBox.Show(
+         "Student name: " + frstName + " " + midName + " " + lstName +
+         "\nGender: " + gen +
+         "\nDate of birth: " + Bday + "\n" +
+         "Program:" + selectedProgram,
+         "Student Information"
+         );
+        }
+        public void ViewStudent(string frstName, string midName, string lstName, string selectedProgram)
+        {
+            MessageBox.Show(
+         "Student name: " + frstName + " " + midName + " " + lstName +
+         "\nProgram:" + selectedProgram,
+         "Student Information"
+         );
+        }
+        public void ViewStudent(string frstName, string lstName)
+        {
+            MessageBox.Show(
+         "Student name: " + frstName + " " + lstName,
+         "Student Information"
+         );
+        }
+
+        private void txtBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
-    }
+}
+
+
+    
 
